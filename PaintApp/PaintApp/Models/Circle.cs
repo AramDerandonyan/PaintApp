@@ -1,0 +1,46 @@
+﻿using System;
+using System.Drawing;
+
+namespace PaintApp.Models
+{
+    class Circle : Shape
+    {
+        public int Width { get; set; }
+        public int Height { get; set; }
+
+        public Circle(Point position, int width, int height, Color color)
+            : base(position, color)
+        {
+            Width = width;
+            Height = height;
+        }
+
+        public override double CalculateArea()
+        {
+            return Math.PI * (Width / 2.0) * (Height / 2.0);
+        }
+
+        public override bool Contains(Point point)
+        {
+            double dx = point.X - Position.X;
+            double dy = point.Y - Position.Y;
+
+            double rx = Width / 2.0;
+            double ry = Height / 2.0;
+
+            return (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1.0;
+        }
+        public override void Fill(Graphics g, Brush brush)
+        {
+            g.FillEllipse(brush, new RectangleF(Position.X, Position.Y, Width, Height));
+        }
+
+        public override void Draw(Graphics g, Pen pen)
+        {
+            //using (Pen pen = new Pen(Color, 3))
+           // {
+                g.DrawEllipse(pen, Position.X - Width / 2, Position.Y - Height / 2, Width, Height);
+            //}
+        }
+    }
+}
