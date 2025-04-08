@@ -29,6 +29,12 @@ namespace PaintApp
         private int _triangleWidth;
         private int _triangleHeight;
 
+        private bool _isDragging = false;
+        private Point _dragOffset;
+        private Point _mouseDownLocation;
+        private bool _mouseDownOnShape = false;
+
+
         private Shape _hoveredShape = null;
         private Shape _selectedShape = null;
 
@@ -188,34 +194,45 @@ namespace PaintApp
 
         private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
         {
+            _mouseDownLocation = e.Location;
+            _mouseDownOnShape = false;
+
             foreach (var shape in _shapes)
             {
                 if (shape.Contains(e.Location))
                 {
                     _selectedShape = shape;
+
+                    _isDragging = false;
+                    _mouseDownOnShape = true;
+                    _dragOffset = new Point(e.X - shape.Position.X, e.Y - shape.Position.Y);
+
                     this.Invalidate();
-
-                    var shapeDetailsScene = new ShapeDetailsScene();
-                    shapeDetailsScene.FormClosed += (s, args) =>
-                    {
-                        _selectedShape = null;
-                        this.Invalidate();
-                    };
-
-                    shapeDetailsScene.Show();
-                    return;
+                    break;
                 }
             }
-
-            _selectedShape = null;
-            this.Invalidate();
         }
+
+
 
 
         private void MainScene_MouseMove(object sender, MouseEventArgs e)
         {
-            Shape hovered = null;
+            if (_mouseDownOnShape)
+            {
+                int dx = Math.Abs(e.X - _mouseDownLocation.X);
+                int dy = Math.Abs(e.Y - _mouseDownLocation.Y);
 
+                if ((dx > 3 || dy > 3) && _selectedShape != null)
+                {
+                    _isDragging = true;
+                    _selectedShape.Position = new Point(e.X - _dragOffset.X, e.Y - _dragOffset.Y);
+                    this.Invalidate();
+                    return;
+                }
+            }
+
+            Shape hovered = null;
             foreach (var shape in _shapes)
             {
                 if (shape.Contains(e.Location))
@@ -230,12 +247,26 @@ namespace PaintApp
                 _hoveredShape = hovered;
                 this.Invalidate();
             }
-
         }
+
+
 
         private void MainScene_MouseUp(object sender, MouseEventArgs e)
         {
+            if (_mouseDownOnShape && !_isDragging && _selectedShape != null)
+            {
+                var shapeDetailsScene = new ShapeDetailsScene();
+                shapeDetailsScene.FormClosed += (s, args) =>
+                {
+                    _selectedShape = null;
+                    this.Invalidate();
+                };
+                shapeDetailsScene.Show();
+            }
 
+            _isDragging = false;
+            _mouseDownOnShape = false;
         }
+
     }
 }
