@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
-using Rectangle = PaintApp.Models.Rectangle;
-using Circle = PaintApp.Models.Circle;
-using Triangle = PaintApp.Models.Triangle;
+using Rectangle = PaintApp.Models.Shapes.Rectangle;
+using Circle = PaintApp.Models.Shapes.Circle;
+using Triangle = PaintApp.Models.Shapes.Triangle;
 
 using PaintApp.Scenes;
 using PaintApp.View;
-using PaintApp.Models;
+using PaintApp.Models.Shapes;
+using PaintApp.Models.Interfaces;
+using PaintApp.Models.Interactions;
 
 
 namespace PaintApp
@@ -38,12 +40,14 @@ namespace PaintApp
         private Shape _hoveredShape = null;
         private Shape _selectedShape = null;
 
+        private ShapeInteractions _currentInteraction;
         private List<Shape> _shapes = new List<Shape>();
 
         public MainScene()
         {
             InitializeComponent();
-            
+
+            _currentInteraction = new Drag(_shapes);
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -192,7 +196,7 @@ namespace PaintApp
             isTriangle = false;
         }
 
-        private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
+        /*private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
         {
             _mouseDownLocation = e.Location;
             _mouseDownOnShape = false;
@@ -211,12 +215,16 @@ namespace PaintApp
                     break;
                 }
             }
+        }*/
+        private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
+        {
+            _currentInteraction.onMouseDown(e.Location);
+            this.Invalidate();
         }
 
 
 
-
-        private void MainScene_MouseMove(object sender, MouseEventArgs e)
+        /*private void MainScene_MouseMove(object sender, MouseEventArgs e)
         {
             if (_mouseDownOnShape)
             {
@@ -247,11 +255,17 @@ namespace PaintApp
                 _hoveredShape = hovered;
                 this.Invalidate();
             }
+        }*/
+        private void MainScene_MouseMove(object sender, MouseEventArgs e)
+        {
+            _currentInteraction.onMouseMove(e.Location);
+            this.Invalidate();
         }
 
 
 
-        private void MainScene_MouseUp(object sender, MouseEventArgs e)
+
+        /*private void MainScene_MouseUp(object sender, MouseEventArgs e)
         {
             if (_mouseDownOnShape && !_isDragging && _selectedShape != null)
             {
@@ -266,7 +280,14 @@ namespace PaintApp
 
             _isDragging = false;
             _mouseDownOnShape = false;
+        }*/
+        private void MainScene_MouseUp(object sender, MouseEventArgs e)
+        {
+            _currentInteraction.onMouseUp(e.Location);
+            this.Invalidate();
         }
+
+
 
     }
 }
