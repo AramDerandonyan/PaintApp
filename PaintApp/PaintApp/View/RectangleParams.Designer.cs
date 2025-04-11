@@ -34,6 +34,8 @@
             rectangleHeightTextBox = new TextBox();
             submitRectangleParams = new Button();
             errorLabel = new Label();
+            colorDialog1 = new ColorDialog();
+            SelectColorBtn = new Button();
             SuspendLayout();
             // 
             // rectangleWidthTextBox
@@ -87,11 +89,22 @@
             errorLabel.Size = new Size(0, 15);
             errorLabel.TabIndex = 5;
             // 
-            // CircleParams
+            // SelectColorBtn
+            // 
+            SelectColorBtn.Location = new Point(155, 130);
+            SelectColorBtn.Name = "SelectColorBtn";
+            SelectColorBtn.Size = new Size(103, 23);
+            SelectColorBtn.TabIndex = 6;
+            SelectColorBtn.Text = "Select color";
+            SelectColorBtn.UseVisualStyleBackColor = true;
+            SelectColorBtn.Click += SelectColorBtn_Click;
+            // 
+            // RectangleParams
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(416, 288);
+            Controls.Add(SelectColorBtn);
             Controls.Add(errorLabel);
             Controls.Add(submitRectangleParams);
             Controls.Add(rectangleHeightLabel);
@@ -100,7 +113,7 @@
             Controls.Add(rectangleWidthTextBox);
             MaximumSize = new Size(432, 327);
             MinimumSize = new Size(432, 327);
-            Name = "CircleParams";
+            Name = "RectangleParams";
             Text = "RectangleParams";
             Load += RectangleParams_Load;
             ResumeLayout(false);
@@ -115,5 +128,7 @@
         private TextBox rectangleHeightTextBox;
         private Button submitRectangleParams;
         private Label errorLabel;
+        private ColorDialog colorDialog1;
+        private Button SelectColorBtn;
     }
 }

@@ -12,7 +12,7 @@ using PaintApp.View;
 using PaintApp.Models.Shapes;
 using PaintApp.Models.Interfaces;
 using PaintApp.Models.Interactions;
-
+using System.Drawing.Drawing2D;
 
 namespace PaintApp
 {
@@ -24,67 +24,70 @@ namespace PaintApp
 
         private int _rectangleWidth;
         private int _rectangleHeight;
+        private Color _rectangleColor;
 
         private int _circleWidth;
         private int _circleHeight;
+        private Color _circleColor;
 
         private int _triangleWidth;
         private int _triangleHeight;
-
-        private bool _isDragging = false;
-        private Point _dragOffset;
-        private Point _mouseDownLocation;
-        private bool _mouseDownOnShape = false;
-
+        private Color _triangleColor;
 
         private Shape _hoveredShape = null;
         private Shape _selectedShape = null;
 
-        private ShapeInteractions _currentInteraction;
+        private Hover _hoverInteraction;
+        private Drag _dragInteraction;
         private List<Shape> _shapes = new List<Shape>();
 
         public MainScene()
         {
             InitializeComponent();
+            DoubleBuffered = true;
 
-            _currentInteraction = new Drag(_shapes);
+            _hoverInteraction = new Hover(_shapes, SetHoveredShape);
+            _dragInteraction = new Drag(_shapes);
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void SetHoveredShape(Shape shape)
         {
-
+            if (_hoveredShape != shape)
+            {
+                _hoveredShape = shape;
+                Invalidate();
+            }
         }
+
+        private void Form1_Load(object sender, EventArgs e) { }
 
         private void rectangleBtn_Click(object sender, EventArgs e)
         {
             isCircle = false;
             isTriangle = false;
-
             isRectangle = true;
 
             RectangleParams rectangleParams = new RectangleParams();
-
             if (rectangleParams.ShowDialog() == DialogResult.OK)
             {
                 _rectangleWidth = rectangleParams.width;
                 _rectangleHeight = rectangleParams.height;
+                _rectangleColor = rectangleParams.color;
             }
-
         }
 
         private void circleBtn_Click(object sender, EventArgs e)
         {
             isRectangle = false;
             isTriangle = false;
-
             isCircle = true;
 
             CircleParams circleParams = new CircleParams();
-
             if (circleParams.ShowDialog() == DialogResult.OK)
             {
                 _circleWidth = circleParams.width;
                 _circleHeight = circleParams.height;
+                _circleColor = circleParams.color;
             }
         }
 
@@ -92,7 +95,6 @@ namespace PaintApp
         {
             isRectangle = false;
             isCircle = false;
-
             isTriangle = true;
 
             TriangleParams triangleParams = new TriangleParams();
@@ -100,6 +102,7 @@ namespace PaintApp
             {
                 _triangleWidth = triangleParams.width;
                 _triangleHeight = triangleParams.height;
+                _triangleColor = triangleParams.color;
             }
         }
 
@@ -107,39 +110,25 @@ namespace PaintApp
         {
             if (isRectangle)
             {
-                Shape rect = new Rectangle(new Point(e.X, e.Y), _rectangleWidth, _rectangleHeight, Color.Red); //Width = 100, Height = 50
-
+                Shape rect = new Rectangle(new Point(e.X, e.Y), _rectangleWidth, _rectangleHeight, _rectangleColor);
                 _shapes.Add(rect);
-                this.Invalidate();
             }
             else if (isCircle)
             {
-                Shape circle = new Circle(new Point(e.X, e.Y), _circleWidth, _circleHeight, Color.Blue);
+                Shape circle = new Circle(new Point(e.X, e.Y), _circleWidth, _circleHeight, _circleColor);
                 _shapes.Add(circle);
-                this.Invalidate();
             }
             else if (isTriangle)
             {
                 Point p1 = new Point(e.X, e.Y);
                 Point p2 = new Point(e.X - _triangleWidth / 2, e.Y + _triangleHeight);
                 Point p3 = new Point(e.X + _triangleWidth / 2, e.Y + _triangleHeight);
-                Shape triangle = new Triangle(p1, p2, p3, Color.Green);
-
+                Shape triangle = new Triangle(p1, p2, p3, _triangleColor);
                 _shapes.Add(triangle);
-                this.Invalidate();
             }
 
+            this.Invalidate();
         }
-
-        /*protected override void OnPaint(PaintEventArgs e)
-        {
-            base.OnPaint(e);
-
-            foreach (Shape shape in _shapes)
-            {
-                shape.Draw(e.Graphics);
-            }
-        }*/
 
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -149,27 +138,23 @@ namespace PaintApp
             {
                 if (shape == _selectedShape)
                 {
-                    using (Brush fillBrush = new SolidBrush(shape.Color))
+                    using (var fillBrush = new SolidBrush(Color.FromArgb(100, shape.Color)))
+                    using (var outlinePen = new Pen(shape.Color, 3) { DashStyle = DashStyle.Solid })
                     {
                         shape.Fill(e.Graphics, fillBrush);
-                    }
-
-                    using (Pen outlinePen = new Pen(Color.Black, 3))
-                    {
                         shape.Draw(e.Graphics, outlinePen);
                     }
                 }
                 else if (shape == _hoveredShape)
                 {
-                    using (Pen dashedPen = new Pen(shape.Color, 3))
+                    using (var hoverPen = new Pen(shape.Color, 3) { DashStyle = DashStyle.Dash })
                     {
-                        dashedPen.DashStyle = System.Drawing.Drawing2D.DashStyle.Dash;
-                        shape.Draw(e.Graphics, dashedPen);
+                        shape.Draw(e.Graphics, hoverPen);
                     }
                 }
                 else
                 {
-                    using (Pen normalPen = new Pen(shape.Color, 3))
+                    using (var normalPen = new Pen(shape.Color, 2))
                     {
                         shape.Draw(e.Graphics, normalPen);
                     }
@@ -177,15 +162,9 @@ namespace PaintApp
             }
         }
 
-
-
-
-
         private void clearBtn_Click(object sender, EventArgs e)
         {
-
             _shapes.Clear();
-
             this.Invalidate();
         }
 
@@ -196,98 +175,23 @@ namespace PaintApp
             isTriangle = false;
         }
 
-        /*private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
-        {
-            _mouseDownLocation = e.Location;
-            _mouseDownOnShape = false;
-
-            foreach (var shape in _shapes)
-            {
-                if (shape.Contains(e.Location))
-                {
-                    _selectedShape = shape;
-
-                    _isDragging = false;
-                    _mouseDownOnShape = true;
-                    _dragOffset = new Point(e.X - shape.Position.X, e.Y - shape.Position.Y);
-
-                    this.Invalidate();
-                    break;
-                }
-            }
-        }*/
         private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
         {
-            _currentInteraction.onMouseDown(e.Location);
+            _dragInteraction.onMouseDown(e.Location);
             this.Invalidate();
         }
 
-
-
-        /*private void MainScene_MouseMove(object sender, MouseEventArgs e)
-        {
-            if (_mouseDownOnShape)
-            {
-                int dx = Math.Abs(e.X - _mouseDownLocation.X);
-                int dy = Math.Abs(e.Y - _mouseDownLocation.Y);
-
-                if ((dx > 3 || dy > 3) && _selectedShape != null)
-                {
-                    _isDragging = true;
-                    _selectedShape.Position = new Point(e.X - _dragOffset.X, e.Y - _dragOffset.Y);
-                    this.Invalidate();
-                    return;
-                }
-            }
-
-            Shape hovered = null;
-            foreach (var shape in _shapes)
-            {
-                if (shape.Contains(e.Location))
-                {
-                    hovered = shape;
-                    break;
-                }
-            }
-
-            if (_hoveredShape != hovered)
-            {
-                _hoveredShape = hovered;
-                this.Invalidate();
-            }
-        }*/
         private void MainScene_MouseMove(object sender, MouseEventArgs e)
         {
-            _currentInteraction.onMouseMove(e.Location);
+            _hoverInteraction.onMouseMove(e.Location);
+            _dragInteraction.onMouseMove(e.Location);
             this.Invalidate();
         }
 
-
-
-
-        /*private void MainScene_MouseUp(object sender, MouseEventArgs e)
-        {
-            if (_mouseDownOnShape && !_isDragging && _selectedShape != null)
-            {
-                var shapeDetailsScene = new ShapeDetailsScene();
-                shapeDetailsScene.FormClosed += (s, args) =>
-                {
-                    _selectedShape = null;
-                    this.Invalidate();
-                };
-                shapeDetailsScene.Show();
-            }
-
-            _isDragging = false;
-            _mouseDownOnShape = false;
-        }*/
         private void MainScene_MouseUp(object sender, MouseEventArgs e)
         {
-            _currentInteraction.onMouseUp(e.Location);
+            _dragInteraction.onMouseUp(e.Location);
             this.Invalidate();
         }
-
-
-
     }
 }

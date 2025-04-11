@@ -34,6 +34,8 @@
             triangleHeightTextBox = new TextBox();
             submitRectangleParams = new Button();
             errorLabel = new Label();
+            SelectColorBtn = new Button();
+            colorDialog1 = new ColorDialog();
             SuspendLayout();
             // 
             // widthLabel
@@ -87,11 +89,22 @@
             errorLabel.Size = new Size(0, 15);
             errorLabel.TabIndex = 6;
             // 
+            // SelectColorBtn
+            // 
+            SelectColorBtn.Location = new Point(157, 132);
+            SelectColorBtn.Name = "SelectColorBtn";
+            SelectColorBtn.Size = new Size(96, 23);
+            SelectColorBtn.TabIndex = 7;
+            SelectColorBtn.Text = "Select color";
+            SelectColorBtn.UseVisualStyleBackColor = true;
+            SelectColorBtn.Click += SelectColorBtn_Click;
+            // 
             // TriangleParams
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(416, 288);
+            Controls.Add(SelectColorBtn);
             Controls.Add(errorLabel);
             Controls.Add(submitRectangleParams);
             Controls.Add(triangleHeightTextBox);
@@ -114,5 +127,7 @@
         private TextBox triangleHeightTextBox;
         private Button submitRectangleParams;
         private Label errorLabel;
+        private Button SelectColorBtn;
+        private ColorDialog colorDialog1;
     }
 }

@@ -14,6 +14,7 @@ namespace PaintApp.Scenes
     {
         public int width { get; private set; }
         public int height { get; private set; }
+        public Color color { get; private set; }
         public RectangleParams()
         {
             InitializeComponent();
@@ -34,11 +35,17 @@ namespace PaintApp.Scenes
             {
                 width = int.Parse(rectangleWidthTextBox.Text);
                 height = int.Parse(rectangleHeightTextBox.Text);
+                color = colorDialog1.Color;
 
                 this.DialogResult = DialogResult.OK;
                 this.Close();
 
             }
+        }
+
+        private void SelectColorBtn_Click(object sender, EventArgs e)
+        {
+            colorDialog1.ShowDialog();
         }
     }
 }

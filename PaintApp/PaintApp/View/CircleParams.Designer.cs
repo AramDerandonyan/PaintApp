@@ -34,6 +34,8 @@
             errorLabel = new Label();
             circleHeightTextBox = new TextBox();
             label2 = new Label();
+            button1 = new Button();
+            colorDialog1 = new ColorDialog();
             SuspendLayout();
             // 
             // label1
@@ -87,11 +89,22 @@
             label2.TabIndex = 4;
             label2.Text = "Enter height";
             // 
+            // button1
+            // 
+            button1.Location = new Point(155, 105);
+            button1.Name = "button1";
+            button1.Size = new Size(105, 23);
+            button1.TabIndex = 6;
+            button1.Text = "Select color";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // CircleParams
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(416, 288);
+            Controls.Add(button1);
             Controls.Add(circleHeightTextBox);
             Controls.Add(label2);
             Controls.Add(errorLabel);
@@ -114,5 +127,7 @@
         private Label errorLabel;
         private TextBox circleHeightTextBox;
         private Label label2;
+        private Button button1;
+        private ColorDialog colorDialog1;
     }
 }

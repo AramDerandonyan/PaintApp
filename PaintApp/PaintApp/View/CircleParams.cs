@@ -14,6 +14,7 @@ namespace PaintApp.View
     {
         public int width { get; private set; }
         public int height { get; private set; }
+        public Color color { get; private set; }
         public CircleParams()
         {
             InitializeComponent();
@@ -29,10 +30,16 @@ namespace PaintApp.View
             {
                 width = int.Parse(circleWidthTextBox.Text);
                 height = int.Parse(circleHeightTextBox.Text);
+                color = colorDialog1.Color;
 
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            colorDialog1.ShowDialog();
         }
     }
 }
