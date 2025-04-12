@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PaintApp.Models.Shapes
 {
-    class Triangle : Shape
+    public class Triangle : Shape
     {
         private Point OffsetB { get; set; }
         private Point OffsetC { get; set; }

@@ -3,17 +3,20 @@ using System.Drawing;
 
 namespace PaintApp.Models.Shapes
 {
-    class Rectangle : Shape
+    public class Rectangle : Shape
     {
-        private int Width { get; set; }
-        private int Height { get; set; }
+        public int WidthValue { get; set; }
+        public int HeightValue { get; set; }
 
         public Rectangle(Point position, int width, int height, Color color)
             : base(position, color)
         {
-            Width = width;
-            Height = height;
+            WidthValue = width;
+            HeightValue = height;
         }
+
+        public override int Width => WidthValue;
+        public override int Height => HeightValue;
 
         public override double CalculateArea()
         {

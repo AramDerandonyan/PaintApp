@@ -9,7 +9,7 @@ namespace PaintApp.Models.Interactions
 {
     class Hover : ShapeInteractions
     {
-        private Shape _shapeHovered = null;
+        private Shape _shapeHovered;
         private Action<Shape> _setHoveredShape;
 
         public Hover(List<Shape> shapes, Action<Shape> setHoveredShape) : base(shapes)

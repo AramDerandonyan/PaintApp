@@ -4,7 +4,7 @@ using PaintApp.Models.Interfaces;
 
 namespace PaintApp.Models.Shapes
 {
-    abstract class Shape : IShape
+    public abstract class Shape : IShape
     {
         public Point Position { get; set; }
         public Color Color { get; set; }
@@ -20,6 +20,11 @@ namespace PaintApp.Models.Shapes
         {
             Color = color;
         }
+
+        public virtual int Width { get; private set; }
+        public virtual int Height { get; private set; }
+
+
         public abstract void Fill(Graphics g, Brush brush);
 
         public abstract bool Contains(Point point); 

@@ -39,6 +39,8 @@ namespace PaintApp
 
         private Hover _hoverInteraction;
         private Drag _dragInteraction;
+        private Selected _selectedInteraction;
+
         private List<Shape> _shapes = new List<Shape>();
 
         public MainScene()
@@ -47,7 +49,17 @@ namespace PaintApp
             DoubleBuffered = true;
 
             _hoverInteraction = new Hover(_shapes, SetHoveredShape);
+            _selectedInteraction = new Selected(_shapes, SetSelectedShape);
             _dragInteraction = new Drag(_shapes);
+        }
+
+        private void SetSelectedShape(Shape shape)
+        {
+            if (_selectedShape != shape)
+            {
+                _selectedShape = shape;
+                Invalidate();
+            }
         }
 
         private void SetHoveredShape(Shape shape)
@@ -177,7 +189,11 @@ namespace PaintApp
 
         private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
         {
-            _dragInteraction.onMouseDown(e.Location);
+            if (e.Button == MouseButtons.Right)
+                _dragInteraction.onMouseDown(e.Location);
+            if (e.Button == MouseButtons.Left)
+                _selectedInteraction.onMouseDown(e.Location);
+
             this.Invalidate();
         }
 

@@ -3,17 +3,20 @@ using System.Drawing;
 
 namespace PaintApp.Models.Shapes
 {
-    class Circle : Shape
+    public class Circle : Shape
     {
-        public int Width { get; set; }
-        public int Height { get; set; }
+        public int WidthValue { get; }
+        public int HeightValue { get; }
 
         public Circle(Point position, int width, int height, Color color)
             : base(position, color)
         {
-            Width = width;
-            Height = height;
+            WidthValue = width;
+            HeightValue = height;
         }
+
+        public override int Width => WidthValue;
+        public override int Height => HeightValue;
 
         public override double CalculateArea()
         {
