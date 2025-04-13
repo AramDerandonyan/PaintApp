@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using Rectangle = System.Drawing.Rectangle;
 
 namespace PaintApp.Models.Shapes
 {
@@ -14,7 +15,6 @@ namespace PaintApp.Models.Shapes
             WidthValue = width;
             HeightValue = height;
         }
-
         public override int Width => WidthValue;
         public override int Height => HeightValue;
 
