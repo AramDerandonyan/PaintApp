@@ -13,6 +13,7 @@ using PaintApp.Models.Shapes;
 using PaintApp.Models.Interfaces;
 using PaintApp.Models.Interactions;
 using System.Drawing.Drawing2D;
+using PaintApp.Models.Actions;
 
 namespace PaintApp
 {
@@ -42,6 +43,7 @@ namespace PaintApp
         private Selected _selectedInteraction;
 
         private List<Shape> _shapes = new List<Shape>();
+        private ActionManager _actionManager = new ActionManager();
 
         public MainScene()
         {
@@ -123,12 +125,16 @@ namespace PaintApp
             if (isRectangle)
             {
                 Shape rect = new Rectangle(new Point(e.X, e.Y), _rectangleWidth, _rectangleHeight, _rectangleColor);
-                _shapes.Add(rect);
+                //_shapes.Add(rect);
+                var action = new AddShape(_shapes, rect);
+                _actionManager.ExecuteAction(action);
             }
             else if (isCircle)
             {
                 Shape circle = new Circle(new Point(e.X, e.Y), _circleWidth, _circleHeight, _circleColor);
-                _shapes.Add(circle);
+                //_shapes.Add(circle);
+                var action = new AddShape(_shapes, circle);
+                _actionManager.ExecuteAction(action);
             }
             else if (isTriangle)
             {
@@ -136,7 +142,9 @@ namespace PaintApp
                 Point p2 = new Point(e.X - _triangleWidth / 2, e.Y + _triangleHeight);
                 Point p3 = new Point(e.X + _triangleWidth / 2, e.Y + _triangleHeight);
                 Shape triangle = new Triangle(p1, p2, p3, _triangleColor);
-                _shapes.Add(triangle);
+                //_shapes.Add(triangle);
+                var action = new AddShape(_shapes, triangle);
+                _actionManager.ExecuteAction(action);
             }
 
             this.Invalidate();
@@ -176,8 +184,9 @@ namespace PaintApp
 
         private void clearBtn_Click(object sender, EventArgs e)
         {
-            _shapes.Clear();
-            this.Invalidate();
+            var clearAction = new ClearAllShapes(_shapes);
+            _actionManager.ExecuteAction(clearAction);
+            Invalidate();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -208,6 +217,18 @@ namespace PaintApp
         {
             _dragInteraction.onMouseUp(e.Location);
             this.Invalidate();
+        }
+
+        private void undoBtn_Click(object sender, EventArgs e)
+        {
+            _actionManager.Undo();
+            Invalidate();
+        }
+
+        private void redoBtn_Click(object sender, EventArgs e)
+        {
+            _actionManager.Redo();
+            Invalidate();
         }
     }
 }

@@ -34,6 +34,8 @@
             clearBtn = new Button();
             button1 = new Button();
             triangleBtn = new Button();
+            undoBtn = new Button();
+            redoBtn = new Button();
             SuspendLayout();
             // 
             // rectangleBtn
@@ -87,11 +89,33 @@
             triangleBtn.UseVisualStyleBackColor = true;
             triangleBtn.Click += triangleBtn_Click;
             // 
+            // undoBtn
+            // 
+            undoBtn.Location = new Point(535, 415);
+            undoBtn.Name = "undoBtn";
+            undoBtn.Size = new Size(75, 23);
+            undoBtn.TabIndex = 5;
+            undoBtn.Text = "Undo";
+            undoBtn.UseVisualStyleBackColor = true;
+            undoBtn.Click += undoBtn_Click;
+            // 
+            // redoBtn
+            // 
+            redoBtn.Location = new Point(616, 415);
+            redoBtn.Name = "redoBtn";
+            redoBtn.Size = new Size(75, 23);
+            redoBtn.TabIndex = 6;
+            redoBtn.Text = "Redo";
+            redoBtn.UseVisualStyleBackColor = true;
+            redoBtn.Click += redoBtn_Click;
+            // 
             // MainScene
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(redoBtn);
+            Controls.Add(undoBtn);
             Controls.Add(triangleBtn);
             Controls.Add(button1);
             Controls.Add(clearBtn);
@@ -116,5 +140,7 @@
         private Button clearBtn;
         private Button button1;
         private Button triangleBtn;
+        private Button undoBtn;
+        private Button redoBtn;
     }
 }
