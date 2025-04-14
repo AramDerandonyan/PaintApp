@@ -1,10 +1,8 @@
 ﻿using PaintApp.Models.Interfaces;
 using PaintApp.Models.Shapes;
-using System;
+using PaintApp.Models.Actions;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Drawing;
 
 namespace PaintApp.Models.Interactions
 {
@@ -13,8 +11,14 @@ namespace PaintApp.Models.Interactions
         private Shape _draggedShape;
         private Point _dragOffset;
         private bool _isDragging;
+        private Point _originalPosition;
 
-        public Drag(List<Shape> shapes) : base(shapes) { }
+        private ActionManager _actionManager;
+
+        public Drag(List<Shape> shapes, ActionManager actionManager) : base(shapes)
+        {
+            _actionManager = actionManager;
+        }
 
         public override void onMouseDown(Point location)
         {
@@ -23,12 +27,14 @@ namespace PaintApp.Models.Interactions
                 if (shape.Contains(location))
                 {
                     _draggedShape = shape;
+                    _originalPosition = shape.Position;
                     _dragOffset = new Point(location.X - shape.Position.X, location.Y - shape.Position.Y);
                     _isDragging = false;
                     break;
                 }
             }
         }
+
         public override void onMouseMove(Point location)
         {
             if (_draggedShape != null)
@@ -47,8 +53,21 @@ namespace PaintApp.Models.Interactions
                 }
             }
         }
+
         public override void onMouseUp(Point location)
         {
+            if (_isDragging && _draggedShape != null)
+            {
+                Point newPosition = _draggedShape.Position;
+
+                // Only record if position actually changed
+                if (_originalPosition != newPosition)
+                {
+                    var moveAction = new MoveShape(_shapes, _draggedShape, _originalPosition, newPosition);
+                    _actionManager.ExecuteAction(moveAction);
+                }
+            }
+
             _draggedShape = null;
             _isDragging = false;
         }
