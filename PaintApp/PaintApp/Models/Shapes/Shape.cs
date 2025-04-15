@@ -21,13 +21,13 @@ namespace PaintApp.Models.Shapes
             Color = color;
         }
 
-        public virtual int Width { get; private set; }
-        public virtual int Height { get; private set; }
+        public virtual int Width { get; set; }
+        public virtual int Height { get; set; }
 
 
         public abstract void Fill(Graphics g, Brush brush);
 
-        public abstract bool Contains(Point point); 
+        public abstract bool Contains(Point point);
 
         public abstract double CalculateArea();
         public abstract void Draw(Graphics g, Pen pen);
