@@ -1,12 +1,22 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Drawing;
 
 namespace PaintApp.Models.Shapes
 {
     public class Circle : Shape
     {
+        [JsonProperty]
         public int WidthValue { get; }
+        [JsonProperty]
         public int HeightValue { get; }
+        [JsonConstructor]
+        public Circle(Point position, int widthValue, int heightValue, int argbColor)
+            : base(position, Color.FromArgb(argbColor))
+        {
+            WidthValue = widthValue;
+            HeightValue = heightValue;
+        }
 
         public Circle(Point position, int width, int height, Color color)
             : base(position, color)

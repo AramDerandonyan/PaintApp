@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,9 @@ namespace PaintApp.Models.Shapes
 {
     public class Triangle : Shape
     {
+        [JsonProperty]
         private Point OffsetB { get; set; }
+        [JsonProperty]
         private Point OffsetC { get; set; }
 
         public Triangle(Point pointA, Point pointB, Point pointC, Color color)
@@ -16,6 +19,13 @@ namespace PaintApp.Models.Shapes
         {
             OffsetB = new Point(pointB.X - pointA.X, pointB.Y - pointA.Y);
             OffsetC = new Point(pointC.X - pointA.X, pointC.Y - pointA.Y);
+        }
+        [JsonConstructor]
+        public Triangle(Point position, int argbColor, Point offsetB, Point offsetC)
+            : base(position, Color.FromArgb(argbColor))
+        {
+            OffsetB = offsetB;
+            OffsetC = offsetC;
         }
 
         private Point PointA => Position;

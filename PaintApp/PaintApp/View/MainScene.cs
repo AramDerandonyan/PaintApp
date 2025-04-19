@@ -14,6 +14,8 @@ using PaintApp.Models.Interfaces;
 using PaintApp.Models.Interactions;
 using System.Drawing.Drawing2D;
 using PaintApp.Models.Actions;
+using PaintApp.Serialization;
+
 
 namespace PaintApp
 {
@@ -199,10 +201,10 @@ namespace PaintApp
         private void MainScene_MouseDown_1(object sender, MouseEventArgs e)
         {
 
-                if (e.Button == MouseButtons.Right)
-                    _dragInteraction.onMouseDown(e.Location);
-                if (e.Button == MouseButtons.Left)
-                    _selectedInteraction.onMouseDown(e.Location);
+            if (e.Button == MouseButtons.Right)
+                _dragInteraction.onMouseDown(e.Location);
+            if (e.Button == MouseButtons.Left)
+                _selectedInteraction.onMouseDown(e.Location);
 
             this.Invalidate();
         }
@@ -231,5 +233,54 @@ namespace PaintApp
             _actionManager.Redo();
             Invalidate();
         }
+
+        private void SaveBtn_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog saveDialog = new SaveFileDialog())
+            {
+                saveDialog.Filter = "JSON Files (*.json)|*.json";
+                saveDialog.Title = "Save Shapes";
+
+                if (saveDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        string json = ShapeSerializer.SerializeShapes(_shapes);
+                        File.WriteAllText(saveDialog.FileName, json);
+                        MessageBox.Show("Shapes saved successfully.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error saving shapes: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
+
+
+        private void loadBtn_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openDialog = new OpenFileDialog())
+            {
+                openDialog.Filter = "JSON Files (*.json)|*.json";
+                openDialog.Title = "Load Shapes";
+
+                if (openDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        string json = File.ReadAllText(openDialog.FileName);
+                        _shapes = ShapeSerializer.DeserializeShapes(json);
+                        Invalidate();
+                        MessageBox.Show("Shapes loaded successfully.", "Loaded", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error loading shapes: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
+
     }
 }

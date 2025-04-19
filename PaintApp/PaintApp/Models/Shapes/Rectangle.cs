@@ -1,13 +1,27 @@
-﻿using System;
+﻿using Newtonsoft.Json;
 using System.Drawing;
-using Rectangle = System.Drawing.Rectangle;
 
 namespace PaintApp.Models.Shapes
 {
     public class Rectangle : Shape
     {
-        public int WidthValue { get; set; }
-        public int HeightValue { get; set; }
+        [JsonProperty("Width")]
+        public int WidthValue { get; private set; }
+
+        [JsonProperty("Height")]
+        public int HeightValue { get; private set; }
+
+        [JsonConstructor]
+        public Rectangle(
+            Point position,
+            [JsonProperty("Width")] int widthValue,
+            [JsonProperty("Height")] int heightValue,
+            int argbColor
+        ) : base(position, Color.FromArgb(argbColor))
+        {
+            WidthValue = widthValue;
+            HeightValue = heightValue;
+        }
 
         public Rectangle(Point position, int width, int height, Color color)
             : base(position, color)
@@ -15,30 +29,29 @@ namespace PaintApp.Models.Shapes
             WidthValue = width;
             HeightValue = height;
         }
+
+        [JsonIgnore]
         public override int Width => WidthValue;
+
+        [JsonIgnore]
         public override int Height => HeightValue;
 
-        public override double CalculateArea()
-        {
-            return Width * Height;
-        }
+        public override double CalculateArea() => Width * Height;
 
         public override bool Contains(Point point)
         {
             return point.X >= Position.X && point.X <= Position.X + Width &&
                    point.Y >= Position.Y && point.Y <= Position.Y + Height;
         }
+
         public override void Fill(Graphics g, Brush brush)
         {
-            g.FillRectangle(brush, new RectangleF(Position.X, Position.Y, Width, Height));
+            g.FillRectangle(brush, Position.X, Position.Y, Width, Height);
         }
 
         public override void Draw(Graphics g, Pen pen)
         {
-            //using (Pen pen = new Pen(Color, 3))
-            //{
-                g.DrawRectangle(pen, Position.X, Position.Y, Width, Height);
-           // }
+            g.DrawRectangle(pen, Position.X, Position.Y, Width, Height);
         }
     }
 }

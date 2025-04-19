@@ -36,6 +36,8 @@
             triangleBtn = new Button();
             undoBtn = new Button();
             redoBtn = new Button();
+            SaveBtn = new Button();
+            loadBtn = new Button();
             SuspendLayout();
             // 
             // rectangleBtn
@@ -109,11 +111,33 @@
             redoBtn.UseVisualStyleBackColor = true;
             redoBtn.Click += redoBtn_Click;
             // 
+            // SaveBtn
+            // 
+            SaveBtn.Location = new Point(535, 386);
+            SaveBtn.Name = "SaveBtn";
+            SaveBtn.Size = new Size(75, 23);
+            SaveBtn.TabIndex = 7;
+            SaveBtn.Text = "Save";
+            SaveBtn.UseVisualStyleBackColor = true;
+            SaveBtn.Click += SaveBtn_Click;
+            // 
+            // loadBtn
+            // 
+            loadBtn.Location = new Point(616, 386);
+            loadBtn.Name = "loadBtn";
+            loadBtn.Size = new Size(75, 23);
+            loadBtn.TabIndex = 8;
+            loadBtn.Text = "Load";
+            loadBtn.UseVisualStyleBackColor = true;
+            loadBtn.Click += loadBtn_Click;
+            // 
             // MainScene
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(loadBtn);
+            Controls.Add(SaveBtn);
             Controls.Add(redoBtn);
             Controls.Add(undoBtn);
             Controls.Add(triangleBtn);
@@ -142,5 +166,7 @@
         private Button triangleBtn;
         private Button undoBtn;
         private Button redoBtn;
+        private Button SaveBtn;
+        private Button loadBtn;
     }
 }
