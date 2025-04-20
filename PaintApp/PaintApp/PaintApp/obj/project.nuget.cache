@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "Uop3+H+2v7A=",
+  "success": true,
+  "projectFilePath": "D:\\ООП\\PaintApp\\PaintApp\\PaintApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\aramd\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
