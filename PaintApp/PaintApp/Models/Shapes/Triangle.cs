@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace PaintApp.Models.Shapes
 {
+    [JsonObject(IsReference = false)]
     public class Triangle : Shape
     {
         [JsonProperty]

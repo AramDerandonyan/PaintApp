@@ -4,6 +4,7 @@ using System.Drawing;
 
 namespace PaintApp.Models.Shapes
 {
+    [JsonObject(IsReference = false)]
     public class Circle : Shape
     {
         [JsonProperty]

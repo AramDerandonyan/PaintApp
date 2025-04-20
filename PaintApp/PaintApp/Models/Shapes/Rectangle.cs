@@ -3,13 +3,14 @@ using System.Drawing;
 
 namespace PaintApp.Models.Shapes
 {
+    [JsonObject(IsReference = false)]
     public class Rectangle : Shape
     {
         [JsonProperty("Width")]
-        public int WidthValue { get; private set; }
+        public int WidthValue { get; set; }
 
         [JsonProperty("Height")]
-        public int HeightValue { get; private set; }
+        public int HeightValue { get; set; }
 
         [JsonConstructor]
         public Rectangle(
@@ -31,10 +32,18 @@ namespace PaintApp.Models.Shapes
         }
 
         [JsonIgnore]
-        public override int Width => WidthValue;
+        public override int Width
+        {
+            get => WidthValue;
+            set => WidthValue = value;
+        }
 
         [JsonIgnore]
-        public override int Height => HeightValue;
+        public override int Height
+        {
+            get => HeightValue;
+            set => HeightValue = value;
+        }
 
         public override double CalculateArea() => Width * Height;
 

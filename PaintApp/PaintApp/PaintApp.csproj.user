@@ -14,6 +14,9 @@
     <Compile Update="View\ShapeDetailsScene.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="View\ShapeSummaryScene.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="View\TriangleParams.cs">
       <SubType>Form</SubType>
     </Compile>

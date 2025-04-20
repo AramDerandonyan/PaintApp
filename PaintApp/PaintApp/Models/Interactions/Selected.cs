@@ -33,17 +33,17 @@ namespace PaintApp.Models.Interactions
                     other.Selected = false;
 
                 var form = new ShapeDetailsScene(_selectedShape);
-                form.FormClosed += (sender, e) =>
+                if(form.ShowDialog() == DialogResult.OK)
                 {
-                    _selectedShape.Selected = false;
-                    _setSelectedShape(null);
+                    _selectedShape.Width = form.ShapeWidth;
+                    _selectedShape.Height = form.ShapeHeight;
+                    _selectedShape.Color = form.ShapeColor;
                 };
 
-                form.ShowDialog();
+                _selectedShape.Selected = false;
+                _setSelectedShape(null);
             }
         }
-
-
 
         public override void onMouseMove(Point location)
         {

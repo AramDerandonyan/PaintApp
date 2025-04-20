@@ -28,22 +28,25 @@
         /// </summary>
         private void InitializeComponent()
         {
-            ShapeType = new TextBox();
+            ShapeTypeText = new TextBox();
             label1 = new Label();
             label2 = new Label();
-            ShapeArea = new TextBox();
+            ShapeAreaText = new TextBox();
             label3 = new Label();
-            ShapeWidth = new TextBox();
+            ShapeWidthText = new TextBox();
             label4 = new Label();
-            ShapeHeight = new TextBox();
+            ShapeHeightText = new TextBox();
+            SubmitBtn = new Button();
+            colorDialog1 = new ColorDialog();
+            SelectColorBtn = new Button();
             SuspendLayout();
             // 
-            // ShapeType
+            // ShapeTypeText
             // 
-            ShapeType.Location = new Point(12, 71);
-            ShapeType.Name = "ShapeType";
-            ShapeType.Size = new Size(100, 23);
-            ShapeType.TabIndex = 0;
+            ShapeTypeText.Location = new Point(12, 71);
+            ShapeTypeText.Name = "ShapeTypeText";
+            ShapeTypeText.Size = new Size(100, 23);
+            ShapeTypeText.TabIndex = 0;
             // 
             // label1
             // 
@@ -63,12 +66,12 @@
             label2.TabIndex = 3;
             label2.Text = "Area";
             // 
-            // ShapeArea
+            // ShapeAreaText
             // 
-            ShapeArea.Location = new Point(138, 71);
-            ShapeArea.Name = "ShapeArea";
-            ShapeArea.Size = new Size(100, 23);
-            ShapeArea.TabIndex = 2;
+            ShapeAreaText.Location = new Point(138, 71);
+            ShapeAreaText.Name = "ShapeAreaText";
+            ShapeAreaText.Size = new Size(100, 23);
+            ShapeAreaText.TabIndex = 2;
             // 
             // label3
             // 
@@ -79,12 +82,12 @@
             label3.TabIndex = 5;
             label3.Text = "Width";
             // 
-            // ShapeWidth
+            // ShapeWidthText
             // 
-            ShapeWidth.Location = new Point(12, 141);
-            ShapeWidth.Name = "ShapeWidth";
-            ShapeWidth.Size = new Size(100, 23);
-            ShapeWidth.TabIndex = 4;
+            ShapeWidthText.Location = new Point(12, 141);
+            ShapeWidthText.Name = "ShapeWidthText";
+            ShapeWidthText.Size = new Size(100, 23);
+            ShapeWidthText.TabIndex = 4;
             // 
             // label4
             // 
@@ -95,26 +98,48 @@
             label4.TabIndex = 7;
             label4.Text = "Height";
             // 
-            // ShapeHeight
+            // ShapeHeightText
             // 
-            ShapeHeight.Location = new Point(138, 141);
-            ShapeHeight.Name = "ShapeHeight";
-            ShapeHeight.Size = new Size(100, 23);
-            ShapeHeight.TabIndex = 6;
+            ShapeHeightText.Location = new Point(138, 141);
+            ShapeHeightText.Name = "ShapeHeightText";
+            ShapeHeightText.Size = new Size(100, 23);
+            ShapeHeightText.TabIndex = 6;
+            // 
+            // SubmitBtn
+            // 
+            SubmitBtn.Location = new Point(713, 415);
+            SubmitBtn.Name = "SubmitBtn";
+            SubmitBtn.Size = new Size(75, 23);
+            SubmitBtn.TabIndex = 8;
+            SubmitBtn.Text = "Ok";
+            SubmitBtn.UseVisualStyleBackColor = true;
+            SubmitBtn.Click += SubmitBtn_Click;
+            // 
+            // SelectColorBtn
+            // 
+            SelectColorBtn.Location = new Point(618, 415);
+            SelectColorBtn.Name = "SelectColorBtn";
+            SelectColorBtn.Size = new Size(89, 23);
+            SelectColorBtn.TabIndex = 9;
+            SelectColorBtn.Text = "Select color";
+            SelectColorBtn.UseVisualStyleBackColor = true;
+            SelectColorBtn.Click += SelectColorBtn_Click;
             // 
             // ShapeDetailsScene
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(SelectColorBtn);
+            Controls.Add(SubmitBtn);
             Controls.Add(label4);
-            Controls.Add(ShapeHeight);
+            Controls.Add(ShapeHeightText);
             Controls.Add(label3);
-            Controls.Add(ShapeWidth);
+            Controls.Add(ShapeWidthText);
             Controls.Add(label2);
-            Controls.Add(ShapeArea);
+            Controls.Add(ShapeAreaText);
             Controls.Add(label1);
-            Controls.Add(ShapeType);
+            Controls.Add(ShapeTypeText);
             Name = "ShapeDetailsScene";
             Text = "ShapeDetailsScene";
             ResumeLayout(false);
@@ -123,13 +148,16 @@
 
         #endregion
 
-        private TextBox ShapeType;
+        private TextBox ShapeTypeText;
         private Label label1;
         private Label label2;
-        private TextBox ShapeArea;
+        private TextBox ShapeAreaText;
         private Label label3;
-        private TextBox ShapeWidth;
+        private TextBox ShapeWidthText;
         private Label label4;
-        private TextBox ShapeHeight;
+        private TextBox ShapeHeightText;
+        private Button SubmitBtn;
+        private ColorDialog colorDialog1;
+        private Button SelectColorBtn;
     }
 }

@@ -15,6 +15,8 @@ using PaintApp.Models.Interactions;
 using System.Drawing.Drawing2D;
 using PaintApp.Models.Actions;
 using PaintApp.Serialization;
+using Newtonsoft.Json;
+using System.Security.Cryptography;
 
 
 namespace PaintApp
@@ -257,7 +259,6 @@ namespace PaintApp
             }
         }
 
-
         private void loadBtn_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog openDialog = new OpenFileDialog())
@@ -270,7 +271,14 @@ namespace PaintApp
                     try
                     {
                         string json = File.ReadAllText(openDialog.FileName);
-                        _shapes = ShapeSerializer.DeserializeShapes(json);
+                        var loadedShapes = ShapeSerializer.DeserializeShapes(json);
+                        _shapes.Clear();
+                        _shapes.AddRange(loadedShapes);
+
+                        _hoverInteraction = new Hover(_shapes, SetHoveredShape);
+                        _dragInteraction = new Drag(_shapes, _actionManager);
+                        _selectedInteraction = new Selected(_shapes, SetSelectedShape);
+
                         Invalidate();
                         MessageBox.Show("Shapes loaded successfully.", "Loaded", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
@@ -281,6 +289,7 @@ namespace PaintApp
                 }
             }
         }
+
 
     }
 }

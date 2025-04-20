@@ -15,6 +15,9 @@ namespace PaintApp.View
     public partial class ShapeDetailsScene : Form
     {
         private Shape _shape;
+        public int ShapeWidth { get; private set; }
+        public int ShapeHeight { get; private set; }
+        public Color ShapeColor { get; private set; }
         public ShapeDetailsScene(Shape shape)
         {
             InitializeComponent();
@@ -28,26 +31,41 @@ namespace PaintApp.View
 
             if (_shape is Circle circle)
             {
-                ShapeType.Text = "Circle";
+                ShapeTypeText.Text = "Circle";
 
                 shapeType = circle;
             }
             else if (_shape is Rectangle rectangle)
             {
-                ShapeType.Text = "Rectangle";
+                ShapeTypeText.Text = "Rectangle";
 
                 shapeType = rectangle;
             }
             else if (_shape is Triangle triangle)
             {
-                ShapeType.Text = "Triangle";
+                ShapeTypeText.Text = "Triangle";
 
                 shapeType = triangle;
             }
-            ShapeWidth.Text = shapeType.Width.ToString();
-            ShapeHeight.Text = shapeType.Height.ToString();
-            ShapeArea.Text = shapeType.CalculateArea().ToString();
-            
+            ShapeWidthText.Text = shapeType.Width.ToString();
+            ShapeHeightText.Text = shapeType.Height.ToString();
+            ShapeAreaText.Text = shapeType.CalculateArea().ToString();
+
+        }
+
+        private void SubmitBtn_Click(object sender, EventArgs e)
+        {
+            ShapeWidth = int.Parse(ShapeWidthText.Text);
+            ShapeHeight = int.Parse(ShapeHeightText.Text);
+            ShapeColor = colorDialog1.Color;
+
+            this.DialogResult = DialogResult.OK;
+            this.Close();
+        }
+
+        private void SelectColorBtn_Click(object sender, EventArgs e)
+        {
+            colorDialog1.ShowDialog();
         }
     }
 }
