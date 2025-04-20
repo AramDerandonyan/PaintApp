@@ -290,6 +290,11 @@ namespace PaintApp
             }
         }
 
-
+        private void shapeSummaryBtn_Click(object sender, EventArgs e)
+        {
+            var summaryForm = new ShapeSummaryScene(_shapes);
+            summaryForm.Show();
+        
+        }
     }
 }

@@ -38,6 +38,7 @@
             redoBtn = new Button();
             SaveBtn = new Button();
             loadBtn = new Button();
+            shapeSummaryBtn = new Button();
             SuspendLayout();
             // 
             // rectangleBtn
@@ -131,11 +132,22 @@
             loadBtn.UseVisualStyleBackColor = true;
             loadBtn.Click += loadBtn_Click;
             // 
+            // shapeSummaryBtn
+            // 
+            shapeSummaryBtn.Location = new Point(713, 386);
+            shapeSummaryBtn.Name = "shapeSummaryBtn";
+            shapeSummaryBtn.Size = new Size(75, 23);
+            shapeSummaryBtn.TabIndex = 9;
+            shapeSummaryBtn.Text = "Info";
+            shapeSummaryBtn.UseVisualStyleBackColor = true;
+            shapeSummaryBtn.Click += shapeSummaryBtn_Click;
+            // 
             // MainScene
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(shapeSummaryBtn);
             Controls.Add(loadBtn);
             Controls.Add(SaveBtn);
             Controls.Add(redoBtn);
@@ -168,5 +180,6 @@
         private Button redoBtn;
         private Button SaveBtn;
         private Button loadBtn;
+        private Button shapeSummaryBtn;
     }
 }

@@ -23,3 +23,4 @@ D:\ООП\PaintApp\PaintApp\obj\Debug\net8.0-windows\ref\PaintApp.dll
 D:\ООП\PaintApp\PaintApp\obj\Debug\net8.0-windows\PaintApp.csproj.AssemblyReference.cache
 D:\ООП\PaintApp\PaintApp\bin\Debug\net8.0-windows\Newtonsoft.Json.dll
 D:\ООП\PaintApp\PaintApp\obj\Debug\net8.0-windows\PaintApp.csproj.Up2Date
+D:\ООП\PaintApp\PaintApp\obj\Debug\net8.0-windows\PaintApp.View.ShapeSummaryScene.resources
