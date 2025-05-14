@@ -1,4 +1,5 @@
-﻿using PaintApp.Models.Shapes;
+﻿using PaintApp.Models.Actions;
+using PaintApp.Models.Shapes;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -28,6 +29,8 @@ namespace PaintApp.View
         private void LoadShapeDetails()
         {
             Shape shapeType = _shape;
+            ShapeColor = _shape.Color;
+            colorDialog1.Color = _shape.Color;
 
             if (_shape is Circle circle)
             {
@@ -57,7 +60,7 @@ namespace PaintApp.View
         {
             ShapeWidth = int.Parse(ShapeWidthText.Text);
             ShapeHeight = int.Parse(ShapeHeightText.Text);
-            ShapeColor = colorDialog1.Color;
+
 
             this.DialogResult = DialogResult.OK;
             this.Close();
@@ -65,7 +68,10 @@ namespace PaintApp.View
 
         private void SelectColorBtn_Click(object sender, EventArgs e)
         {
-            colorDialog1.ShowDialog();
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                ShapeColor = colorDialog1.Color;
+            }
         }
     }
 }

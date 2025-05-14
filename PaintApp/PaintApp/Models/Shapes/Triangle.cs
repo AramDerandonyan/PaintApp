@@ -15,18 +15,52 @@ namespace PaintApp.Models.Shapes
         [JsonProperty]
         private Point OffsetC { get; set; }
 
+        [JsonProperty("Width")]
+        public int WidthValue { get; set; }
+
+        [JsonProperty("Height")]
+        public int HeightValue { get; set; }
+
         public Triangle(Point pointA, Point pointB, Point pointC, Color color)
             : base(pointA, color)
         {
             OffsetB = new Point(pointB.X - pointA.X, pointB.Y - pointA.Y);
             OffsetC = new Point(pointC.X - pointA.X, pointC.Y - pointA.Y);
+
+            int[] xCoords = { pointA.X, pointB.X, pointC.X };
+            int[] yCoords = { pointA.Y, pointB.Y, pointC.Y };
+            WidthValue = xCoords.Max() - xCoords.Min();
+            HeightValue = yCoords.Max() - yCoords.Min();
         }
+
         [JsonConstructor]
-        public Triangle(Point position, int argbColor, Point offsetB, Point offsetC)
+        public Triangle(
+            Point position,
+            int argbColor,
+            Point offsetB,
+            Point offsetC,
+            [JsonProperty("Width")] int widthValue,
+            [JsonProperty("Height")] int heightValue)
             : base(position, Color.FromArgb(argbColor))
         {
             OffsetB = offsetB;
             OffsetC = offsetC;
+            WidthValue = widthValue;
+            HeightValue = heightValue;
+        }
+
+        [JsonIgnore]
+        public override int Width
+        {
+            get => WidthValue;
+            set => WidthValue = value;
+        }
+
+        [JsonIgnore]
+        public override int Height
+        {
+            get => HeightValue;
+            set => HeightValue = value;
         }
 
         private Point PointA => Position;

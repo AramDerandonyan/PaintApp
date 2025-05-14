@@ -55,7 +55,7 @@ namespace PaintApp
             DoubleBuffered = true;
 
             _hoverInteraction = new Hover(_shapes, SetHoveredShape);
-            _selectedInteraction = new Selected(_shapes, SetSelectedShape);
+            _selectedInteraction = new Selected(_shapes, SetSelectedShape, _actionManager);
             _dragInteraction = new Drag(_shapes, _actionManager);
         }
 
@@ -277,7 +277,7 @@ namespace PaintApp
 
                         _hoverInteraction = new Hover(_shapes, SetHoveredShape);
                         _dragInteraction = new Drag(_shapes, _actionManager);
-                        _selectedInteraction = new Selected(_shapes, SetSelectedShape);
+                        _selectedInteraction = new Selected(_shapes, SetSelectedShape, _actionManager);
 
                         Invalidate();
                         MessageBox.Show("Shapes loaded successfully.", "Loaded", MessageBoxButtons.OK, MessageBoxIcon.Information);

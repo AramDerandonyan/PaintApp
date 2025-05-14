@@ -7,12 +7,17 @@ namespace PaintApp.Models.Shapes
     [JsonObject(IsReference = false)]
     public class Circle : Shape
     {
-        [JsonProperty]
-        public int WidthValue { get; }
-        [JsonProperty]
-        public int HeightValue { get; }
+        [JsonProperty("Width")]
+        public int WidthValue { get; set; }
+
+        [JsonProperty("Height")]
+        public int HeightValue { get; set; }
         [JsonConstructor]
-        public Circle(Point position, int widthValue, int heightValue, int argbColor)
+        public Circle(
+            Point position,
+            [JsonProperty("Width")] int widthValue,
+            [JsonProperty("Height")] int heightValue,
+            int argbColor)
             : base(position, Color.FromArgb(argbColor))
         {
             WidthValue = widthValue;
@@ -26,8 +31,19 @@ namespace PaintApp.Models.Shapes
             HeightValue = height;
         }
 
-        public override int Width => WidthValue;
-        public override int Height => HeightValue;
+        [JsonIgnore]
+        public override int Width
+        {
+            get => WidthValue;
+            set => WidthValue = value;
+        }
+
+        [JsonIgnore]
+        public override int Height
+        {
+            get => HeightValue;
+            set => HeightValue = value;
+        }
 
         public override double CalculateArea()
         {
